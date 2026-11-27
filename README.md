@@ -81,7 +81,7 @@ Para testar, use um subdomínio grátis do **duckdns.org**: crie, por exemplo, `
 
 ### 2.3 Subir o sistema
 
-Como o repositório é privado, a VPS precisa de uma chave de acesso só de leitura (deploy key):
+Para a VPS baixar o código por SSH (obrigatório se o repositório for privado, opcional se for público), crie uma chave de acesso só de leitura (deploy key):
 
 ```bash
 ssh ryan@IP_DA_VPS
