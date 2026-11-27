@@ -1,0 +1,48 @@
+# Ambiente de TESTE na VPS (pasta ~/oficina-teste, branch "teste").
+#   docker compose -f docker-compose.teste.yml up -d --build
+# Banco próprio, separado da produção. O Caddy da produção publica em https://DOMINIO:8443
+name: oficina-teste
+
+x-logs: &logs
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "2"
+
+services:
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 10
+    <<: *logs
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DJANGO_DEBUG: "0"
+      AMBIENTE: teste
+    networks:
+      default:
+      proxy:
+        aliases: [oficina-teste-app]   # o Caddy da produção encontra o teste por esse nome
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    <<: *logs
+
+networks:
+  proxy:
+    name: oficina-proxy
+    external: true   # criada pela produção (docker-compose.prod.yml)
+
+volumes:
+  pgdata:

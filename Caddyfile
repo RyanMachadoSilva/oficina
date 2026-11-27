@@ -3,3 +3,10 @@
 	encode gzip
 	reverse_proxy app:8000
 }
+
+# Ambiente de teste (cópia separada do sistema, outro banco), na porta 8443.
+# Se o teste estiver desligado, essa porta só mostra erro 502; a produção não é afetada.
+{$DOMINIO}:8443 {
+	encode gzip
+	reverse_proxy oficina-teste-app:8000
+}

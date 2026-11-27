@@ -1,0 +1,33 @@
+# Deploy do AMBIENTE DE TESTE: a cada push na branch "teste", atualiza ~/oficina-teste na VPS.
+# Secrets: VPS_HOST, VPS_USER (os mesmos da produção) e VPS_SSH_KEY_TESTE (chave própria do teste).
+name: Deploy teste
+
+on:
+  push:
+    branches: [teste]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-teste
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Atualizar o ambiente de teste na VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY_TESTE }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "Secret VPS_SSH_KEY_TESTE ainda não configurado: deploy do teste pulado."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy "$VPS_USER@$VPS_HOST" deploy-teste

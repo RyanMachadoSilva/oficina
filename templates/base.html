@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titulo %}{{ EMPRESA_NOME }}{% endblock %}</title>
+<title>{% if TESTE %}[TESTE] {% endif %}{% block titulo %}{{ EMPRESA_NOME }}{% endblock %}</title>
 <meta name="theme-color" content="#0f120f">
 <link rel="manifest" href="{% url 'manifest' %}">
 <link rel="icon" href="{% static 'icons/icon-192.png' %}">
@@ -19,9 +19,10 @@
 <body>
 {% block corpo %}
 {% url 'inicio' as u_inicio %}{% url 'pedido_novo' as u_novo %}{% url 'pedidos' as u_pedidos %}{% url 'clientes' as u_clientes %}{% url 'mecanicos' as u_mecanicos %}{% url 'catalogo' as u_catalogo %}{% url 'relatorios' as u_relatorios %}
-<header class="topo">
+<header class="topo{% if TESTE %} topo-teste{% endif %}">
   <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir ou fechar o menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="topo-logo" href="{{ u_inicio }}"><img alt="{{ EMPRESA_NOME }}" src="{% static 'img/logo.jpg' %}"></a>
+  {% if TESTE %}<span class="selo-teste">AMBIENTE DE TESTE</span>{% endif %}
   <span class="topo-user">{{ user.get_full_name|default:user.username }}</span>
 </header>
 <div class="app">

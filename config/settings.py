@@ -109,6 +109,7 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # login vale 30 dias...
 SESSION_SAVE_EVERY_REQUEST = True  # ...contados a partir do último uso (renova sozinho)
 
 EMPRESA_NOME = env("EMPRESA_NOME", "Brasil Centro Automotivo")
+AMBIENTE = env("AMBIENTE", "producao")  # "teste" mostra a faixa laranja de ambiente de teste
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

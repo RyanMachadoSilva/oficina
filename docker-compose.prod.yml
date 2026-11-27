@@ -36,6 +36,10 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "8443:8443"   # ambiente de teste
+    networks:
+      - default
+      - proxy        # rede compartilhada com o ambiente de teste
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -44,6 +48,10 @@ services:
     depends_on:
       - app
     <<: *logs
+
+networks:
+  proxy:
+    name: oficina-proxy
 
 volumes:
   pgdata:

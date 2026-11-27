@@ -178,6 +178,24 @@ Abra o endereço do sistema e:
 - **Android (Chrome):** menu ⋮ → **Instalar app**
 - **iPhone (Safari):** compartilhar → **Adicionar à Tela de Início**
 
+---
+
+## 6. Ambiente de teste
+
+Uma cópia separada do sistema, com **banco próprio**, para conferir mudanças antes de irem para a oficina.
+
+- **Endereço:** `https://srv2168482.hstgr.cloud:8443` (topo laranja escrito "AMBIENTE DE TESTE")
+- **Na VPS:** pasta `~/oficina-teste`, branch `teste`, arquivo `docker-compose.teste.yml`
+- **Fluxo:** mudança vai para a branch `teste` → deploy automático no teste (`.github/workflows/deploy-teste.yml`) → conferiu, faz merge na `main` → deploy na produção
+- O Caddy da produção publica o teste pela rede interna `oficina-proxy`; se o teste estiver parado, a porta 8443 só mostra erro 502
+
+| O que | Comando (na VPS) |
+|---|---|
+| Atualizar o teste à mão | `cd ~/oficina-teste && bash scripts/deploy-teste.sh` |
+| Copiar os dados da produção para o teste | `bash ~/oficina-teste/scripts/copiar-producao-para-teste.sh` |
+| Desligar / ligar o teste | `cd ~/oficina-teste && docker compose -f docker-compose.teste.yml stop` / `start` |
+| Criar usuário no teste | `cd ~/oficina-teste && docker compose -f docker-compose.teste.yml exec app python manage.py createsuperuser` |
+
 ## Pendências
 
 - [ ] Regra de pagamento dos mecânicos e cálculo no relatório

@@ -551,8 +551,8 @@ def api_catalogo(request):
 # ---------------------------------------------------------------- PWA
 def manifest(request):
     dados = {
-        "name": settings.EMPRESA_NOME,
-        "short_name": "Oficina",
+        "name": settings.EMPRESA_NOME + (" (TESTE)" if settings.AMBIENTE == "teste" else ""),
+        "short_name": "Oficina TESTE" if settings.AMBIENTE == "teste" else "Oficina",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
